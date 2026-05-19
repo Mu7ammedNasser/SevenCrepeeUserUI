@@ -84,6 +84,13 @@ const resources = {
         success: "Success",
       },
       empty: { products: "No products yet", orders: "You have no orders yet" },
+      footer: {
+        quickAccess: "Quick Access",
+        connect: "Connect",
+        followUs: "Follow us for updates, offers & behind-the-scenes.",
+        rights: "All rights reserved.",
+        developedBy: "Developed by {{name}}",
+      },
       about: {
         title: "About 7Crepee",
         body1: "We make crispy, golden crepes with fresh ingredients and a focus on flavor.",
@@ -181,6 +188,13 @@ const resources = {
         success: "تم",
       },
       empty: { products: "لا توجد منتجات بعد", orders: "لا توجد طلبات بعد" },
+      footer: {
+        quickAccess: "وصول سريع",
+        connect: "تواصل معنا",
+        followUs: "تابعنا للتحديثات والعروض وما يحدث خلف الكواليس.",
+        rights: "جميع الحقوق محفوظة.",
+        developedBy: "تم التطوير بواسطة {{name}}",
+      },
       about: {
         title: "عن كريب سفن",
         body1: "نقدم كريب مقرمشًا بمكونات طازجة وتركيز على الطعم.",

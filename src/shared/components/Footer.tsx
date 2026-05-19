@@ -40,7 +40,7 @@ export function Footer() {
               <div className="flex items-center gap-2">
                 <div className="h-3 w-0.5 rounded-full bg-primary" />
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  Quick Access
+                  {t("footer.quickAccess")}
                 </p>
               </div>
               <nav className="grid gap-1">
@@ -67,7 +67,7 @@ export function Footer() {
               <div className="flex items-center gap-2">
                 <div className="h-3 w-0.5 rounded-full bg-primary" />
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  Connect
+                  {t("footer.connect")}
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -109,9 +109,7 @@ export function Footer() {
               </div>
 
               <p className="text-xs text-muted-foreground/70 leading-relaxed">
-                Follow us for updates,
-                <br />
-                offers & behind-the-scenes.
+                {t("footer.followUs")}
               </p>
             </div>
           </div>
@@ -120,11 +118,11 @@ export function Footer() {
           <div className="mt-12 flex flex-col items-center justify-center gap-3 border-t border-border/50 pt-6 md:flex-row">
             <p className="text-xs text-muted-foreground/60">
               © {new Date().getFullYear()}{" "}
-              <span className="text-muted-foreground font-medium">7Crepee</span>. All rights
-              reserved.
+              <span className="text-muted-foreground font-medium">7Crepee</span>.{" "}
+              {t("footer.rights")}
             </p>
             <p className="text-xs text-muted-foreground/40 transition-colors hover:text-muted-foreground/70">
-              Crafted with care by <span className="font-medium">Nasser</span>
+              {t("footer.developedBy", { name: "Nasser" })}
             </p>
           </div>
         </div>
