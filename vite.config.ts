@@ -123,7 +123,7 @@ export default defineConfig({
     tailwindcss(),
     tsconfigPaths(),
     sitemap({
-      hostname: "https://seven-crepee-user-ui.vercel.app",
+      hostname: "https://7crepee.vercel.app",
       dynamicRoutes,
     }),
   ],
