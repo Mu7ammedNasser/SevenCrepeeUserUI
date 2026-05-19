@@ -6,6 +6,8 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { AuthService } from "@/services";
 import { useTranslation } from "react-i18next";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 
 const searchSchema = z
   .object({
@@ -34,6 +36,7 @@ function ChangePasswordPage() {
   const emailFromSearch = search.Email ?? search.email ?? "";
   const codeFromSearch = search.code ?? "";
   const hasResetParams = Boolean(emailFromSearch && codeFromSearch);
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -59,13 +62,28 @@ function ChangePasswordPage() {
         <input {...register("code")} type="hidden" />
         <div>
           <label className="text-sm font-medium">{t("auth.newPassword")}</label>
-          <input
-            {...register("newPassword")}
-            type="password"
-            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
-          />
+          <div className="relative">
+            <input
+              {...register("newPassword")}
+              type={showPassword ? "text" : "password"}
+              className="mt-1 w-full h-11 rounded-xl border bg-background px-4 pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 px-3 text-muted-foreground hover:text-foreground"
+              aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.newPassword && (
             <p className="text-xs text-destructive mt-1">{errors.newPassword.message}</p>
+          )}
+          {errors.newPassword && (
+            <p className="text-xs text-muted-foreground mt-1">
+              {t("auth.passwordRules")} {t("auth.passwordExample")}
+            </p>
           )}
         </div>
         {!hasResetParams && (

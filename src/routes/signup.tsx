@@ -6,6 +6,8 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { AuthService } from "@/services";
 import { useTranslation } from "react-i18next";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({ meta: [{ title: "Sign up — 7Crepee" }] }),
@@ -22,12 +24,14 @@ const schema = z
   })
   .refine((d) => d.password === d.confirmPassword, {
     path: ["confirmPassword"],
-    message: "Passwords don't match",
+    message: "passwordsMismatch",
   });
 
 function SignupPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -80,24 +84,53 @@ function SignupPage() {
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.password")}</label>
-          <input
-            {...register("password")}
-            type="password"
-            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
-          />
+          <div className="relative">
+            <input
+              {...register("password")}
+              type={showPassword ? "text" : "password"}
+              className="mt-1 w-full h-11 rounded-xl border bg-background px-4 pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 px-3 text-muted-foreground hover:text-foreground"
+              aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.password && (
             <p className="text-xs text-destructive mt-1">{errors.password.message}</p>
           )}
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.confirm")}</label>
-          <input
-            {...register("confirmPassword")}
-            type="password"
-            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
-          />
+          <div className="relative">
+            <input
+              {...register("confirmPassword")}
+              type={showConfirmPassword ? "text" : "password"}
+              className="mt-1 w-full h-11 rounded-xl border bg-background px-4 pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 px-3 text-muted-foreground hover:text-foreground"
+              aria-label={showConfirmPassword ? t("common.hidePassword") : t("common.showPassword")}
+            >
+              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.confirmPassword && (
-            <p className="text-xs text-destructive mt-1">{errors.confirmPassword.message}</p>
+            <p className="text-xs text-destructive mt-1">
+              {errors.confirmPassword.message === "passwordsMismatch"
+                ? t("auth.passwordsMismatch")
+                : errors.confirmPassword.message}
+            </p>
+          )}
+          {(errors.password || errors.confirmPassword) && (
+            <p className="text-xs text-muted-foreground mt-1">
+              {t("auth.passwordRules")} {t("auth.passwordExample")}
+            </p>
           )}
         </div>
         <button

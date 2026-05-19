@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { AuthService } from "@/services";
 import { useAuth } from "@/features/auth/store";
 import { useTranslation } from "react-i18next";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Login — 7Crepee" }] }),
@@ -22,6 +24,7 @@ function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const login = useAuth((s) => s.login);
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -63,11 +66,21 @@ function LoginPage() {
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.password")}</label>
-          <input
-            {...register("password")}
-            type="password"
-            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
-          />
+          <div className="relative">
+            <input
+              {...register("password")}
+              type={showPassword ? "text" : "password"}
+              className="mt-1 w-full h-11 rounded-xl border bg-background px-4 pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 px-3 text-muted-foreground hover:text-foreground"
+              aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.password && (
             <p className="text-xs text-destructive mt-1">{errors.password.message}</p>
           )}
