@@ -141,10 +141,15 @@ function CheckoutPage() {
         ...values,
         paymentMethod: values.paymentMethod === "cash" ? "Cash" : "Online",
       }),
-    onSuccess: (data) => {
+    onSuccess: (data, values) => {
       const url = resolvePaymentUrl(data);
-      if (url) {
+      if (values.paymentMethod === "online" && url) {
         window.location.href = url;
+        return;
+      }
+      if (values.paymentMethod === "cash") {
+        toast.success(t("checkout.orderPlaced"));
+        navigate({ to: "/" });
         return;
       }
       toast.success(t("common.success"));

@@ -55,6 +55,7 @@ const resources = {
         place: "Place order",
         shipping: "Shipping",
         total: "Total",
+        orderPlaced: "Order placed. We will contact you soon.",
       },
       auth: {
         login: "Login",
@@ -151,6 +152,7 @@ const resources = {
         place: "تأكيد الطلب",
         shipping: "التوصيل",
         total: "الإجمالي",
+        orderPlaced: "تم تأكيد طلبك. سنقوم بالتواصل معك قريبًا.",
       },
       auth: {
         login: "تسجيل دخول",
