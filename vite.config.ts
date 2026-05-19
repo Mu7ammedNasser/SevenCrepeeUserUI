@@ -115,7 +115,7 @@ const PRIVATE_ROUTES = [
   "/reset-password",
 ];
 
-const dynamicRoutes = ["/", "/about", "/menu"];
+const dynamicRoutes = ["/about", "/menu"];
 
 export default defineConfig({
   plugins: [
