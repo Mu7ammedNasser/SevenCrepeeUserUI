@@ -115,8 +115,9 @@ const PRIVATE_ROUTES = [
   "/reset-password",
 ];
 
-const dynamicRoutes = collectRoutes(routesDir).filter((route) => !PRIVATE_ROUTES.includes(route));
-
+const dynamicRoutes = collectRoutes(routesDir)
+  .filter((route) => !PRIVATE_ROUTES.includes(route))
+  .filter((route, index, self) => self.indexOf(route) === index);
 export default defineConfig({
   plugins: [
     react(),
