@@ -16,7 +16,11 @@ const schema = z.object({ email: z.string().email() });
 
 function ForgetPage() {
   const { t } = useTranslation();
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(schema) });
   const mut = useMutation({
     mutationFn: (d: z.infer<typeof schema>) => AuthService.forget(d.email),
     onSuccess: () => toast.success(t("auth.emailSent")),
@@ -29,14 +33,23 @@ function ForgetPage() {
       <form onSubmit={handleSubmit((d) => mut.mutate(d))} className="space-y-4">
         <div>
           <label className="text-sm font-medium">{t("auth.email")}</label>
-          <input {...register("email")} type="email" className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
+          <input
+            {...register("email")}
+            type="email"
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
           {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
         </div>
-        <button disabled={mut.isPending} className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold">
+        <button
+          disabled={mut.isPending}
+          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold"
+        >
           {mut.isPending ? t("common.loading") : t("auth.sendLink")}
         </button>
         <p className="text-sm text-center">
-          <Link to="/reset-password" className="text-primary">{t("auth.reset")} →</Link>
+          <Link to="/change-password" className="text-primary">
+            {t("auth.reset")} →
+          </Link>
         </p>
       </form>
     </div>
