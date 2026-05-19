@@ -8,7 +8,7 @@ import { AuthService } from "@/services";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/forget-password")({
-  head: () => ({ meta: [{ title: "Forgot password — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Forgot password — 7Crepee" }] }),
   component: ForgetPage,
 });
 

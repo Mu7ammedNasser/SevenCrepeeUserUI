@@ -3,7 +3,7 @@ import { Empty } from "@/shared/components/Empty";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/_authenticated/orders")({
-  head: () => ({ meta: [{ title: "Orders — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Orders — 7Crepee" }] }),
   component: OrdersPage,
 });
 

@@ -10,7 +10,7 @@ import { useLocalized } from "@/shared/hooks/useLocalized";
 // ─── Route ───────────────────────────────────────────────────────────────────
 
 export const Route = createFileRoute("/_authenticated/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Checkout — 7Crepee" }] }),
   component: CheckoutPage,
 });
 

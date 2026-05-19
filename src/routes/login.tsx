@@ -9,7 +9,7 @@ import { useAuth } from "@/features/auth/store";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Login — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Login — 7Crepee" }] }),
   component: LoginPage,
 });
 
@@ -22,14 +22,25 @@ function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const login = useAuth((s) => s.login);
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(schema) });
 
   const mut = useMutation({
     mutationFn: (data: z.infer<typeof schema>) => AuthService.login(data.email, data.password),
     onSuccess: (data: any) => {
       const token = data?.token || data?.accessToken || data?.data?.token;
-      if (!token) { toast.error(t("common.error")); return; }
-      login(token, { email: data?.email || data?.user?.email || "", firstName: data?.firstName, lastName: data?.lastName });
+      if (!token) {
+        toast.error(t("common.error"));
+        return;
+      }
+      login(token, {
+        email: data?.email || data?.user?.email || "",
+        firstName: data?.firstName,
+        lastName: data?.lastName,
+      });
       toast.success(t("common.success"));
       navigate({ to: "/" });
     },
@@ -43,20 +54,37 @@ function LoginPage() {
       <form onSubmit={handleSubmit((d) => mut.mutate(d))} className="space-y-4">
         <div>
           <label className="text-sm font-medium">{t("auth.email")}</label>
-          <input {...register("email")} type="email" className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
+          <input
+            {...register("email")}
+            type="email"
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
           {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.password")}</label>
-          <input {...register("password")} type="password" className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
-          {errors.password && <p className="text-xs text-destructive mt-1">{errors.password.message}</p>}
+          <input
+            {...register("password")}
+            type="password"
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
+          {errors.password && (
+            <p className="text-xs text-destructive mt-1">{errors.password.message}</p>
+          )}
         </div>
-        <button disabled={mut.isPending} className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold disabled:opacity-60">
+        <button
+          disabled={mut.isPending}
+          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold disabled:opacity-60"
+        >
           {mut.isPending ? t("common.loading") : t("auth.login")}
         </button>
         <div className="flex justify-between text-sm">
-          <Link to="/forget-password" className="text-primary">{t("auth.forgot")}</Link>
-          <Link to="/signup" className="text-primary">{t("auth.noAccount")}</Link>
+          <Link to="/forget-password" className="text-primary">
+            {t("auth.forgot")}
+          </Link>
+          <Link to="/signup" className="text-primary">
+            {t("auth.noAccount")}
+          </Link>
         </div>
       </form>
     </div>

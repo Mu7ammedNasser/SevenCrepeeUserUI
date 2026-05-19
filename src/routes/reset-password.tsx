@@ -8,7 +8,7 @@ import { AuthService } from "@/services";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset password — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Reset password — 7Crepee" }] }),
   component: ResetPage,
 });
 
@@ -21,10 +21,17 @@ const schema = z.object({
 function ResetPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(schema) });
   const mut = useMutation({
     mutationFn: AuthService.reset,
-    onSuccess: () => { toast.success(t("common.success")); navigate({ to: "/login" }); },
+    onSuccess: () => {
+      toast.success(t("common.success"));
+      navigate({ to: "/login" });
+    },
     onError: () => toast.error(t("common.error")),
   });
 
@@ -34,20 +41,36 @@ function ResetPage() {
       <form onSubmit={handleSubmit((d) => mut.mutate(d))} className="space-y-4">
         <div>
           <label className="text-sm font-medium">{t("auth.email")}</label>
-          <input {...register("email")} type="email" className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
+          <input
+            {...register("email")}
+            type="email"
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
           {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.code")}</label>
-          <input {...register("code")} className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
+          <input
+            {...register("code")}
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
           {errors.code && <p className="text-xs text-destructive mt-1">{errors.code.message}</p>}
         </div>
         <div>
           <label className="text-sm font-medium">{t("auth.newPassword")}</label>
-          <input {...register("newPassword")} type="password" className="mt-1 w-full h-11 rounded-xl border bg-background px-4" />
-          {errors.newPassword && <p className="text-xs text-destructive mt-1">{errors.newPassword.message}</p>}
+          <input
+            {...register("newPassword")}
+            type="password"
+            className="mt-1 w-full h-11 rounded-xl border bg-background px-4"
+          />
+          {errors.newPassword && (
+            <p className="text-xs text-destructive mt-1">{errors.newPassword.message}</p>
+          )}
         </div>
-        <button disabled={mut.isPending} className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold">
+        <button
+          disabled={mut.isPending}
+          className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold"
+        >
           {mut.isPending ? t("common.loading") : t("auth.reset")}
         </button>
       </form>

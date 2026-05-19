@@ -10,7 +10,7 @@ import { Empty } from "@/shared/components/Empty";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Menu — Crepee Seven" },
+      { title: "Menu — 7Crepee" },
       { name: "description", content: "Explore our full menu of crispy, golden crepes." },
     ],
   }),

@@ -17,7 +17,7 @@ const searchSchema = z
 
 export const Route = createFileRoute("/change-password")({
   validateSearch: searchSchema,
-  head: () => ({ meta: [{ title: "Change password — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "Change password — 7Crepee" }] }),
   component: ChangePasswordPage,
 });
 

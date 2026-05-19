@@ -55,7 +55,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   useEffect(() => {
     applyDir(i18n.language || "en");
   }, []);

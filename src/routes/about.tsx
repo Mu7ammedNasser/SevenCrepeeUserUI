@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About — Crepee Seven" }] }),
+  head: () => ({ meta: [{ title: "About — 7Crepee" }] }),
   component: AboutPage,
 });
 
