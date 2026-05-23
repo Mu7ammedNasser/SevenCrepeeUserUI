@@ -9,6 +9,8 @@ import type {
   CategoryDto,
   Extra,
   ExtraDto,
+  OrderDetailsDto,
+  OrderItemDto,
   OrderResponseDto,
   PlaceOrderDto,
   Product,
@@ -24,6 +26,8 @@ const unwrap = <T>(d: any): T => {
 
   return d as T;
 };
+
+const unwrapData = <T>(d: any): T => (d?.data !== undefined ? (d.data as T) : (d as T));
 
 const resolveImageUrl = (url?: string | null): string | undefined => {
   if (!url) return undefined;
@@ -85,6 +89,53 @@ const normalizeArea = (a: AreaDto | Area): Area => ({
   nameEn: a.nameEn,
   shippingPrice: a.shippingPrice,
 });
+
+const normalizeOrderItem = (item: any): OrderItemDto => {
+  const product = item.product ?? item.productDto ?? item.productDetails;
+  const variant = item.variant ?? item.variantDto;
+  const extrasRaw =
+    item.extras ??
+    item.orderItemExtras ??
+    item.extraDtos ??
+    item.extrasDtos ??
+    item.itemsExtras ??
+    [];
+  const extras = Array.isArray(extrasRaw)
+    ? extrasRaw.map((extra: any) => ({
+        id: extra.id ?? extra.extraId ?? 0,
+        extraId: extra.extraId ?? extra.id ?? 0,
+        extraName: extra.extraName ?? extra.name ?? extra.extra?.name ?? "",
+        quantity: extra.quantity ?? 1,
+        unitPrice: extra.unitPrice ?? extra.price ?? 0,
+      }))
+    : [];
+
+  return {
+    id: item.id ?? item.orderItemId ?? 0,
+    productId: item.productId ?? product?.id ?? 0,
+    productName: item.productName ?? product?.nameEn ?? product?.nameAr ?? item.name ?? "",
+    variantId: item.variantId ?? variant?.id ?? null,
+    variantName: item.variantName ?? variant?.nameEn ?? variant?.nameAr ?? undefined,
+    quantity: item.quantity ?? item.qty ?? 1,
+    unitPrice: item.unitPrice ?? item.price ?? 0,
+    note: item.note ?? item.notes ?? undefined,
+    extras,
+  };
+};
+
+const normalizeOrderDetails = (raw: any): OrderDetailsDto => {
+  const data = unwrapData<any>(raw);
+  const base = data && typeof data === "object" ? data : {};
+  const itemsRaw =
+    base?.items ??
+    base?.orderItems ??
+    base?.orderItemDtos ??
+    base?.orderItemsDtos ??
+    base?.itemsDtos ??
+    [];
+  const items = Array.isArray(itemsRaw) ? itemsRaw.map(normalizeOrderItem) : [];
+  return { ...base, items } as OrderDetailsDto;
+};
 
 export const CategoryService = {
   list: () =>
@@ -193,6 +244,40 @@ export const OrderService = {
     api
       .get("/api/Order/user/orders", { params: status ? { status } : undefined })
       .then((r) => unwrap<OrderResponseDto[]>(r.data)),
+  getDetails: async (orderId: number) => {
+    const candidates = [
+      `/api/Order/admin/orders/${orderId}`,
+      `/api/Order/user/orders/${orderId}`,
+      `/api/Order/${orderId}`,
+      `/api/Order/${orderId}/details`,
+      `/api/Order/details/${orderId}`,
+      `/api/Order/order-details/${orderId}`,
+      `/api/Order/user/order-details/${orderId}`,
+      `/api/Order/details?orderId=${orderId}`,
+      `/api/Order/order-details?orderId=${orderId}`,
+    ];
+    let lastError: any = null;
+    for (const url of candidates) {
+      try {
+        const res = await api.get(url);
+        return normalizeOrderDetails(res.data);
+      } catch (error: any) {
+        const status = error?.response?.status;
+        if (
+          status &&
+          status !== 400 &&
+          status !== 401 &&
+          status !== 403 &&
+          status !== 404 &&
+          status !== 405
+        ) {
+          throw error;
+        }
+        lastError = error;
+      }
+    }
+    throw lastError ?? new Error("Order details not found");
+  },
 };
 
 export const AuthService = {

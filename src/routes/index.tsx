@@ -5,7 +5,7 @@ import { Logo } from "@/shared/components/Logo";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "7Crepee — Crispy crepes, golden moments" },
+      { title: "7Crepee — golden moments" },
       {
         name: "description",
         content: "Order fresh hand-crafted crepes online. Browse our menu and get them delivered.",
@@ -20,7 +20,7 @@ function HomePage() {
 
   return (
     <section className="relative h-screen overflow-hidden bg-gradient-to-br from-background via-background to-accent/20">
-      <div className="container mx-auto px-4 h-full grid md:grid-cols-2 gap-10 items-center">
+      <div className="container mx-auto px-4 h-full grid md:grid-cols-2  items-center">
         <div className="space-y-6">
           <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide">
             ★ {t("tagline")}
