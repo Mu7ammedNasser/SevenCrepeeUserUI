@@ -187,6 +187,8 @@ export interface OrderResponseDto {
   customerName: string;
   phoneNumber: string;
   areaId: number;
+  address?: string;
+  createdAt?: string;
 }
 
 export interface OrderDetailsDto extends OrderResponseDto {

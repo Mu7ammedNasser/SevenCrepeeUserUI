@@ -9,6 +9,7 @@ import type {
   CategoryDto,
   Extra,
   ExtraDto,
+  OrderResponseDto,
   PlaceOrderDto,
   Product,
   ProductDto,
@@ -188,6 +189,10 @@ export const CartService = {
 
 export const OrderService = {
   place: (body: PlaceOrderDto) => api.post("/api/Order/place-order", body).then((r) => r.data),
+  listUserOrders: (status?: string) =>
+    api
+      .get("/api/Order/user/orders", { params: status ? { status } : undefined })
+      .then((r) => unwrap<OrderResponseDto[]>(r.data)),
 };
 
 export const AuthService = {
