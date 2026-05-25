@@ -279,6 +279,8 @@ function OrderCard({
     onError: () => toast.error(t("orders.reorderFailed")),
   });
   const isDelivered = isDeliveredStatus(order.status);
+  const isCancelled = isCancelledStatus(order.status);
+  const canReorder = isDelivered || isCancelled;
   const address = order.shippingAddress || order.address || t("orders.addressMissing");
   const subtotal = order.subtotal ?? 0;
   const shipping = order.shippingPrice ?? 0;
@@ -338,7 +340,7 @@ function OrderCard({
           <Button variant="outline" onClick={() => setDetailsOpen(true)}>
             {t("orders.details")}
           </Button>
-          <Button onClick={() => reorder.mutate()} disabled={reorder.isPending}>
+          <Button onClick={() => reorder.mutate()} disabled={!canReorder || reorder.isPending}>
             {reorder.isPending ? t("orders.reordering") : t("orders.reorder")}
           </Button>
         </div>

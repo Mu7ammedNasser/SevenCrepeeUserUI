@@ -107,6 +107,10 @@
   html[dir="rtl"] .orders-page {
     text-align: right;
   }
+  .toaster {
+    margin-top: 4rem;
+    z-index: 30;
+  }
 }
 
 @layer utilities {
