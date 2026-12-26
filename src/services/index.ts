@@ -295,6 +295,10 @@ export const AuthService = {
       .get("/api/Auth/confirm-email", { params: { UserId: userId, Token: token } })
       .then((r) => r.data),
   forget: (email: string) => api.post("/api/Auth/forget-password", { email }).then((r) => r.data),
-  reset: (body: { email: string; code: string; newPassword: string }) =>
-    api.post("/api/Auth/reset-password", body).then((r) => r.data),
+  reset: (body: {
+    email: string;
+    token: string;
+    newPassword: string;
+    confirmPassword: string;
+  }) => api.post("/api/Auth/reset-password", body).then((r) => r.data),
 };
